@@ -1,5 +1,5 @@
 // START: ADD YOUR API KEY HERE!
-const API_KEY = '';
+const API_KEY = '4606a130707da5aacdd09e3bba5ae58b';
 const BERKELEY_LAT = 37.8715;
 const BERKELEY_LON = -122.2730;
 const BASE_URL = 'https://api.openweathermap.org/data/2.5';

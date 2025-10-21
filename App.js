@@ -3,7 +3,7 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import WelcomeScreen from './screens/WelcomeScreen';
-import CurrentVibeScreen from './screens/CurrentVibesScreen';
+import CurrentVibesScreen from './screens/CurrentVibesScreen';
 import BrowseVibesScreen from './screens/BrowseVibesScreen';
 
 // basic stacknavigator 
@@ -29,10 +29,18 @@ export default function App() {
           },
         }}
       >
-        
-
-
-        
+        <Stack.Screen
+          name="BrowseVibes"
+          component={BrowseVibesScreen}
+        />
+        <Stack.Screen
+          name="CurrentVibes"
+          component={CurrentVibesScreen}
+        />
+        <Stack.Screen
+          name="Welcome"
+          component={WelcomeScreen}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );

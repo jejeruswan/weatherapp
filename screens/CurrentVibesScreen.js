@@ -17,23 +17,49 @@ export default function CurrentVibeScreen({ navigation }) {
   // - loading: controls loading spinner visibility
   // - refreshing: controls pull-to-refresh functionality
   // - error: stores any error messages to display to user
+  const [weather, setWeather] = useState(null);
+  const [vibe, setVibe] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [error, setError] = useState(null);
 
   // 2) WRITE main data fetching function that gets weather and then gets the vibe
   // format
   // in the try -->  it should getWeatherData, getVibeData, then change useState variables
   // remember catch/finally 
+  const fetchData = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+
+      const weatherData = await getWeatherData();
+      const vibeData = await getWeatherVibe(weatherData);
+
+      setWeather(weatherData);
+      setVibe(vibeData);
+    } catch (error) {
+      setError('Oops! Failed to load the current vibe. Please try again.');
+      console.error(error);
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  }
 
   
   //  3) CREATE useEffect runs function above runs when component loads 
+  useEffect(() => {
+    fetchData();
+  }, []);
 
   // 4) 
   const onRefresh = () => {
-    _____________  // useState variable?
-    ______________ // call function #2 again 
+    setRefreshing(true);  // useState variable?
+    fetchData(); // call function #2 again 
   };
 
   // 5) loading screen, so what should be true here?
-  if (________) {
+  if (loading || !weather || !vibe) {
     return (
       <View style={styles.centered}>
         <ActivityIndicator size="large" color="#6366f1" />
